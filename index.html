@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="Esneda · Carita de ángel">
+<title>Esneda · Carita de ángel</title>
+<script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js">iniciarAutoCarruselProductos();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#f5c7d5;--pink2:#ef8db5;--pink3:#e85f9b;
+  --soft:#fff5f8;--text:#242124;--muted:#777277;--line:#e8e3e6;--white:#fff;
+  --shadow:0 4px 18px rgba(0,0,0,.10);--radius:18px;
+}
+html,body{
+  margin:0;padding:0;box-sizing:border-box;
+  overflow-x:hidden;
+  font-family:Arial, Helvetica, sans-serif;color:var(--text);background:#fff;
+}
+*,*::before,*::after{box-sizing:inherit}
+button,input{font:inherit}button{cursor:pointer;border:none;background:none}
+a{text-decoration:none;color:inherit}
+/* POPUP */
+.popup-overlay{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:15px;display:none;}
+.popup-overlay.active{display:flex;}
+.popup{background:#fff;border-radius:24px;max-width:420px;width:100%;overflow:hidden;box-shadow:0 25px 50px -12px rgba(0,0,0,.4);position:relative;}
+.popup-close{position:absolute;top:12px;right:12px;background:#000;color:#fff;border:0;width:34px;height:34px;border-radius:50%;font-size:18px;z-index:10;display:flex;align-items:center;justify-content:center;}
+.popup-carrusel{display:flex;transition:transform .4s ease;}
+.popup-slide{min-width:100%;padding:0;text-align:center;position:relative;overflow:hidden;background:linear-gradient(180deg,#fff,#fff7fa);}
+.popup-slide-img{width:100%;height:230px;object-fit:cover;display:block;background:#fff;}
+.popup-slide-content{padding:24px 25px 30px;}
+.popup-slide-img.placeholder{height:150px;background:linear-gradient(135deg,#fff5f8,#fce3eb);}
+.popup-dots{display:flex;justify-content:center;gap:7px;padding:0 0 16px;}
+.popup-dot{width:8px;height:8px;border-radius:50%;background:#ddd;transition:.2s;}
+.popup-dot.active{background:var(--pink3);transform:scale(1.25);}
+.popup-slide h2{color:#0055cc;font-size:28px;margin:0 0 12px;font-weight:bold;font-family:'Dancing Script',cursive;}
+.popup-slide h2 span{color:#ffcc00;display:block;font-size:22px;margin-top:5px}
+.popup-slide p{font-size:16px;color:#555;line-height:1.4}
+.popup-nav{display:flex;justify-content:space-between;padding:0 18px 22px;gap:12px}
+.popup-btn{background:var(--pink3);color:#fff;border:0;padding:11px 20px;border-radius:25px;font-weight:bold;display:flex;align-items:center;gap:5px;font-size:14px}
+.promo-image img{width:100%;height:100%;object-fit:cover;display:block;}
+.promo-image{overflow:hidden;}
+/* ✅ TOPBAR: 3 ÍCONOS, MÁS GRANDES, CENTRADOS */
+.topbar{background:linear-gradient(90deg,#fff5f8,#fce3eb);text-align:center;padding:8px 12px;font-size:13px;color:#555;font-weight:500;border-bottom:1px solid #f1ccd9;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0;}
+.topbar .item{display:inline-flex;align-items:center;gap:5px;margin:0 10px;}
+.topbar .item svg{width:16px;height:16px;color:#e85f9b;}
+.topbar .sep{color:#e85f9b;opacity:.5;margin:0 4px;}
+/* ✅ HEADER SIEMPRE VISIBLE (STICKY) */
+.header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #eee;width:100%;box-shadow:0 2px 8px rgba(0,0,0,.04);}
+.header-inner{max-width:1200px;margin:0 auto;height:75px;display:flex;align-items:center;gap:15px;padding:0 18px;}
+.icon-btn{border:0;background:transparent;font-size:26px;min-width:38px;height:40px;display:flex;align-items:center;justify-content:center;color:inherit;flex-shrink:0;}
+.search{display:flex;align-items:center;gap:6px;border:1px solid #ddd;border-radius:25px;height:40px;max-width:280px;flex:1;padding:0 12px;flex-shrink:1;}
+.search input{border:0;outline:0;width:100%;font-size:14px}
+.logo{margin:0 auto;text-align:center;font-family:'Dancing Script',cursive;flex-shrink:0;cursor:pointer;}
+.logo .esneda{font-size:30px;color:#0055cc;font-weight:700;font-style:italic;}
+.logo .eslogan{font-size:17px;color:#ffcc00;font-weight:700;font-style:italic;}
+.header-actions{display:flex;gap:6px;align-items:center;flex-shrink:0;}
+.flag{font-size:22px}
+/* ✅ HERO: BOTONES MÁS SEPARADOS Y MEJOR PROPORCIÓN */
+.hero{max-width:1200px;margin:0 auto;padding:15px 15px 0;}
+.hero-box{min-height:260px;border-radius:0 0 25px 25px;background:radial-gradient(circle at 10% 20%, #fff 0 3px, transparent 4px),radial-gradient(circle at 90% 25%, #fff 0 3px, transparent 4px),linear-gradient(135deg,#f9d5e1,#f6a4c5 55%,#ef78ae);background-size:100px 100px,130px 130px,auto;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 20px;}
+.hero h1{margin:0;font-family:Georgia,serif;font-size:clamp(32px,5.5vw,58px);font-weight:400;}
+.hero p{font-size:18px;margin:10px 0 22px;font-family:'Dancing Script',cursive;}
+.btn{display:inline-flex;align-items:center;gap:6px;justify-content:center;border:0;border-radius:6px;padding:12px 24px;background:#111;color:#fff;font-weight:700;font-size:15px;cursor:pointer;transition:.2s;}
+.btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.15);}
+.btn.pink{background:var(--pink3)}
+.btn.outline{background:#fff;color:#222;border:1px solid #ddd}
+.hero-botones{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;}
+.promo{max-width:1200px;margin:15px auto;padding:0 15px;}
+.promo-box{background:var(--soft);border:1px solid #f1ccd9;border-radius:18px;min-height:130px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:20px 25px;flex-wrap:wrap;}
+.promo h2{margin:0 0 6px;font-size:24px;display:flex;align-items:center;gap:6px}
+.promo p{margin:0;color:#666;font-size:15px}
+.section{max-width:1200px;margin:35px auto;padding:0 15px;}
+.section-title{text-align:center;margin-bottom:22px;}
+.section-title h2{font-size:24px;margin:0;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;}
+.section-title span{color:var(--pink3)}
+/* SECCIONES DINÁMICAS */
+.seccion-dinamica{display:none;animation:fadeIn .3s ease;}
+.seccion-dinamica.activa{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+/* CATEGORÍAS */
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;max-width:100%;}
+.category{border:1px solid #eee;box-shadow:0 3px 10px rgba(0,0,0,.06);border-radius:14px;padding:22px 12px;text-align:center;background:#fff;transition:.2s;cursor:pointer;}
+.category:hover,.category.activa{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--pink3);}
+.category .cat-icon{color:var(--pink3);margin-bottom:8px}
+.category b{font-size:15px;display:block;word-wrap:break-word;}
+
+/* ============================================ */
+/* ✅ SOLO ESTO CAMBIO: IMAGEN MÁS AMPLIA Y PROFESIONAL */
+/* ============================================ */
+/* CARRUSEL MODERNO DE PRODUCTOS */
+.products{display:flex;gap:18px;max-width:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 4px 18px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.products::-webkit-scrollbar{display:none;}
+.products .card{min-width:calc(33.333% - 12px);scroll-snap-align:start;flex:0 0 calc(33.333% - 12px);}
+.product-carousel{position:relative;}
+.carousel-arrow{position:absolute;top:44%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.96);box-shadow:0 8px 25px rgba(0,0,0,.14);z-index:5;color:#e85f9b;display:flex;align-items:center;justify-content:center;font-size:22px;transition:.2s;border:1px solid #f3dce5;}
+.carousel-arrow:hover{transform:translateY(-50%) scale(1.06);background:#fff;}
+.carousel-arrow.prev{left:-10px}.carousel-arrow.next{right:-10px}
+.carousel-dots{display:flex;justify-content:center;gap:7px;margin-top:2px;}
+.carousel-dot{width:7px;height:7px;border-radius:50%;background:#e8d6de;transition:.2s}.carousel-dot.active{width:22px;border-radius:8px;background:#e85f9b;}
+
+.card{background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.07);overflow:hidden;display:flex;flex-direction:column;border:1px solid #f0f0f0;}
+.product-image{height:200px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#bbb;position:relative;flex-shrink:0;padding:12px;overflow:hidden;}
+.product-image img{width:auto;max-width:100%;height:auto;max-height:100%;object-fit:contain;display:block;background:#fff;mix-blend-mode:multiply;border-radius:2px;}
+.badge{position:absolute;top:10px;left:10px;background:#e83e8c;color:white;border-radius:14px;padding:5px 12px;font-size:11px;font-weight:bold;display:flex;align-items:center;gap:3px;z-index:2;}
+.discount{position:absolute;top:10px;right:10px;background:#e83e8c;color:white;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:12px;z-index:2;}
+.heart.activo{color:#e83e8c;background:#fff0f5;transform:scale(1.08)}
+.heart{position:absolute;top:10px;right:10px;background:white;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(0,0,0,.1);color:#666;font-size:14px;z-index:2;}
+.product-image b{font-size:13px;color:#aaa;margin-bottom:2px}.product-image p{margin:0;font-size:11px;color:#aaa}
+.card-body{padding:12px;display:flex;flex-direction:column;flex-grow:1;min-width:0}.card h3{margin:0 0 4px;font-size:13px;font-weight:bold;word-wrap:break-word;line-height:1.2}.card .desc{color:#888;font-size:11px;margin-bottom:6px;line-height:1.2;word-wrap:break-word}.card .price{font-size:15px;font-weight:bold;margin-bottom:4px;color:#222}.stars{color:#e83e8c;letter-spacing:1px;font-size:11px}
+.botones-pago{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.btn-pago{flex:1;min-width:0;padding:8px 4px;font-size:11px;border-radius:6px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer}.btn-tarjeta{background:linear-gradient(135deg,#2c3e50,#34495e);color:#fff}.btn-whatsapp{background:#25d366;color:#fff}.btn-carrito{background:#fff;color:#333;border:1px solid #ddd}
+
+/* PROMOCIONES DESTACADAS */
+.promociones-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:15px;}
+.promo-card{background:linear-gradient(135deg,#fff5f8,#fce3eb);border-radius:14px;padding:20px;text-align:center;border:2px dashed #e85f9b;}
+.promo-card .descuento-grande{font-size:42px;font-weight:bold;color:#e83e8c;margin-bottom:8px;}
+.promo-card h4{margin:0 0 6px;font-size:16px;}
+.promo-card p{margin:0;color:#666;font-size:13px;}
+.promo-card{position:relative;overflow:hidden;background:#fff;border:1px solid #f0dce4;border-radius:22px;padding:0;text-align:left;box-shadow:0 8px 25px rgba(75,30,50,.08);transition:.25s;display:flex;flex-direction:column;}
+.promo-card:hover{transform:translateY(-4px);box-shadow:0 14px 35px rgba(75,30,50,.13);}
+.promo-image{height:170px;background:linear-gradient(135deg,#fff3f7,#f8d3df);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
+.promo-image img{width:100%;height:100%;object-fit:cover;display:block;}
+.promo-image-placeholder{font-size:11px;letter-spacing:1.2px;color:#b27a91;border:1px dashed #d99bb3;border-radius:20px;padding:10px 14px;background:rgba(255,255,255,.55);}
+.promo-special-icon{font-size:58px;filter:drop-shadow(0 5px 8px rgba(0,0,0,.08));}
+.promo-content{padding:18px 18px 20px;text-align:center;}
+.promo-pill{display:inline-block;padding:5px 10px;border-radius:20px;background:#fff0f5;color:#d83e82;font-size:10px;font-weight:800;letter-spacing:.7px;margin-bottom:8px;}
+.promo-card .descuento-grande{font-size:38px;line-height:1;font-weight:900;color:#e83e8c;margin:2px 0 9px;}
+.promo-card h4{margin:0 0 7px;font-size:16px;}
+.promo-card p{margin:0;color:#777;font-size:13px;line-height:1.35;}
+.promo-card .promo-price{font-weight:800;color:#d83e82;margin:12px 0 0;}
+.promo-card .btn{margin-top:13px;padding:9px 17px;font-size:12px;}
+.banner{margin:30px 0;background:linear-gradient(110deg,#fce3eb,#f5aac7);border-radius:22px;padding:25px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;}
+.banner h2{font-size:28px;margin:0 0 6px}
+.banner p{font-size:16px;margin:0 0 15px}
+.newsletter{background:var(--pink);padding:45px 15px;text-align:center;}
+.newsletter h2{font-size:24px;margin:0 0 8px}
+.newsletter p{color:#5f555a;font-size:15px}
+.newsletter form{max-width:520px;margin:18px auto 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+.newsletter input{flex:1 1 250px;padding:12px 15px;border:0;border-radius:5px;outline:0;font-size:14px}
+.newsletter button{border:0;border-radius:5px;padding:0 22px;background:#444;color:#fff;font-size:14px;cursor:pointer;}
+/* FOOTER */
+.footer{background:#f8d9e3;padding:30px 15px 80px;}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.footer h3{margin-top:0;font-family:'Dancing Script',cursive;font-size:22px;line-height:1.2;}
+.footer h3 span.esneda{color:#0055cc;display:block;}
+.footer h3 span.slogan{color:#ffcc00;display:block;font-size:18px;}
+.footer a{display:flex;align-items:center;gap:6px;margin:8px 0;color:#5d565a;font-size:14px;word-wrap:break-word;cursor:pointer;}
+.footer a:hover{color:#0055cc}
+.social{display:flex;gap:12px;margin-top:12px}
+.social a{width:36px;height:36px;background:rgba(255,255,255,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#444;}
+.social a:hover{background:#fff;color:#0055cc}
+.payment{text-align:center;background:#fff;padding:20px 15px;color:#777;font-size:14px;margin-top:20px;border-radius:12px;}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:60;background:#f4c8d6;border-top:1px solid #e5aebe;display:flex;justify-content:center;}
+.bottom-nav a{width:20%;text-align:center;padding:8px 5px 6px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;}
+.bottom-nav a.activa{color:#e83e8c;font-weight:bold;}
+.bottom-nav .nav-icon{font-size:20px}
+.drawer{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.35);visibility:hidden;opacity:0;transition:.2s;}
+.drawer.open{visibility:visible;opacity:1}
+.drawer-panel{width:min(400px,85vw);height:100%;background:#fff;transform:translateX(-100%);transition:.25s;overflow-y:auto;}
+.drawer.open .drawer-panel{transform:translateX(0)}
+.drawer-head{background:var(--pink);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;font-family:'Dancing Script',cursive;font-size:24px;}
+.drawer-head .esneda{color:#0055cc}
+.drawer-head .eslogan{color:#ffcc00;font-size:18px}
+.drawer-list button{width:100%;padding:16px 22px;border:0;background:#fff;text-align:left;font-size:15px;border-bottom:1px solid #eee;display:flex;align-items:center;gap:10px;cursor:pointer;}
+.drawer-list button:hover,.drawer-list button.activo{background:#fff2f6;color:#e83e8c;}
+.cart-panel{position:fixed;right:0;top:0;bottom:0;z-index:101;width:min(400px,90vw);background:#fff;box-shadow:-5px 0 25px rgba(0,0,0,.15);transform:translateX(100%);transition:.25s;padding:20px;overflow-y:auto;}
+.cart-panel.open{transform:translateX(0)}
+.cart-head{display:flex;justify-content:space-between;align-items:center}
+.cart-item{display:flex;gap:10px;border-bottom:1px solid #eee;padding:12px 0;}
+.cart-thumb{width:60px;height:60px;background:#f7f7f7;border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;}
+.cart-thumb img{width:100%;height:100%;object-fit:contain}
+/* BOTONES DOBLES EN CARRITO */
+.carrito-botones{display:flex;gap:10px;flex-direction:column;}
+/* MODALES DE PAGO */
+.modal-pago{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:15px;}
+.modal-pago.active{display:flex;}
+.modal-contenido{background:#fff;border-radius:18px;max-width:480px;width:100%;max-height:92vh;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,.3);position:relative;}
+.modal-cabecera{background:linear-gradient(135deg,#f5c7d5,#ef8db5);padding:22px 25px;display:flex;justify-content:space-between;align-items:center;}
+.modal-cabecera.whatsapp{background:linear-gradient(135deg,#25d366,#128c7e);}
+.modal-titulo{font-size:20px;margin:0;font-weight:700;display:flex;align-items:center;gap:8px;color:#222;}
+.modal-cabecera.whatsapp .modal-titulo{color:#fff;}
+.modal-cerrar{background:#000;color:#fff;border:0;width:34px;height:34px;border-radius:50%;font-size:18px;display:flex;align-items:center;justify-content:center;transition:.2s;cursor:pointer;}
+.modal-cerrar:hover{background:#333}
+.modal-cuerpo{padding:25px;}
+.resumen-producto{background:#fff5f8;border-radius:12px;padding:16px;margin-bottom:20px;border:1px solid #f1ccd9;}
+.resumen-producto h4{margin:0 0 12px;font-size:16px;color:#d83e82;display:flex;align-items:center;gap:6px;}
+.resumen-fila{display:flex;gap:12px;align-items:center;}
+.resumen-img{width:70px;height:70px;background:#f8f8f8;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;font-size:11px;color:#999;text-align:center;}
+.resumen-img img{width:100%;height:100%;object-fit:contain;}
+.resumen-datos{flex:1;}
+.resumen-nombre{font-weight:bold;font-size:15px;margin-bottom:4px;}
+.resumen-precio{font-size:18px;font-weight:bold;color:#222;}
+.form-grupo{margin-bottom:16px;}
+.form-grupo label{display:block;margin-bottom:6px;font-weight:600;font-size:14px;color:#333;}
+.form-grupo input{width:100%;padding:13px 15px;border:1px solid #ddd;border-radius:8px;font-size:15px;transition:.2s;}
+.form-grupo input:focus{outline:none;border-color:#e85f9b;box-shadow:0 0 0 3px rgba(232,95,155,.15);}
+.form-fila{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.tarjeta-preview{background:linear-gradient(135deg,#2c3e50,#34495e);color:#fff;border-radius:12px;padding:20px;margin-bottom:20px;position:relative;overflow:hidden;}
+.tarjeta-preview::before{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:rgba(255,255,255,.1);border-radius:50%;}
+.tarjeta-chip{width:40px;height:30px;background:#ffcc00;border-radius:6px;margin-bottom:15px;}
+.tarjeta-numero{font-size:20px;letter-spacing:3px;margin-bottom:15px;font-family:monospace;}
+.tarjeta-info{display:flex;justify-content:space-between;font-size:13px;}
+.tarjeta-label{opacity:.7;font-size:11px;margin-bottom:2px;}
+.boton-pago-final{width:100%;padding:15px;border-radius:8px;font-size:16px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;transition:.2s;margin-top:10px;}
+.boton-tarjeta{background:linear-gradient(135deg,#2c3e50,#34495e);color:#fff;}
+.boton-tarjeta:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(44,62,80,.3);}
+.boton-whatsapp-final{background:#25d366;color:#fff;}
+.boton-whatsapp-final:hover{background:#1da854;transform:translateY(-2px);box-shadow:0 6px 20px rgba(37,211,102,.3);}
+.seguro-aviso{display:flex;align-items:center;gap:6px;color:#27ae60;font-size:13px;margin-top:12px;font-weight:600;justify-content:center;}
+.pago-exito{text-align:center;padding:30px 10px;display:none;}
+.pago-exito .icono-exito{font-size:60px;color:#27ae60;margin-bottom:15px;}
+.pago-exito h3{font-size:22px;margin:0 0 10px;color:#27ae60;}
+.pago-exito p{color:#666;margin-bottom:20px;}
+/* ✅ ALERTA PROFESIONAL ROSADA */
+.alerta-pro{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10000;background:#fff;border-radius:16px;padding:25px 30px;box-shadow:0 10px 40px rgba(0,0,0,.2);text-align:center;max-width:320px;width:90%;border-top:4px solid #e85f9b;animation:alertaEntrada .3s ease;}
+@keyframes alertaEntrada{from{opacity:0;transform:translate(-50%,-50%) scale(.9)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.alerta-pro .icono{font-size:36px;color:#e85f9b;margin-bottom:10px;}
+.alerta-pro h4{margin:0 0 8px;font-size:17px;color:#333;}
+.alerta-pro p{margin:0 0 15px;color:#666;font-size:14px;}
+.alerta-pro button{background:var(--pink3);color:#fff;border:none;padding:10px 28px;border-radius:6px;font-weight:bold;cursor:pointer;font-size:14px;}
+.alerta-pro button:hover{background:#d83e82;}
+.alerta-fondo{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9999;}
+/* RESPONSIVO */
+@media(max-width:768px){
+  .header-inner{height:65px;padding:0 12px;gap:10px}
+  .logo .esneda{font-size:24px}.logo .eslogan{font-size:15px}
+  .search{order:4;position:absolute;top:58px;left:12px;right:12px;max-width:none;background:#fff;border-radius:20px}
+  .header{padding-bottom:45px}
+  .hero-box{border-radius:0;min-height:220px;padding:25px 15px}
+  .hero h1{font-size:clamp(28px,7vw,44px)}
+  .hero-botones{gap:10px;}
+  .btn{padding:10px 18px;font-size:14px;}
+  .products{grid-template-columns:none;gap:12px}
+  .product-image{height:160px;padding:10px}
+  .products .card{min-width:78vw;}
+  .carousel-arrow{width:38px;height:38px;}
+  .carousel-arrow.prev{left:2px}.carousel-arrow.next{right:2px;}
+  .categories{grid-template-columns:repeat(2,1fr);gap:12px}
+  .promociones-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;gap:25px}
+  .promo-box{flex-direction:column;text-align:center;align-items:stretch}
+  .banner{flex-direction:column;text-align:center}
+  .form-fila{grid-template-columns:1fr;}
+  .botones-pago{flex-direction:column;}
+  .topbar{font-size:11px;padding:6px 8px;}
+  .topbar .item{margin:0 5px;}
+  .topbar .item svg{width:14px;height:14px;}
+  .topbar .sep{display:none;}
+}
+
+/* Ajuste responsivo: conserva el diseño y evita desbordes en celulares pequeños. */
+@media(max-width:600px){
+  .products{grid-template-columns:none;gap:10px}
+  .product-image{height:170px;padding:8px;background:#fff}
+  .product-image img{width:auto;max-width:100%;max-height:100%;object-fit:contain;background:#fff;mix-blend-mode:multiply}
+  .card-body{min-width:0}
+  .card-body h3,.card-body .desc{overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+  .products{gap:8px}
+  .product-image{height:150px}
+  .card-body{padding:10px}
+}
+
+/* AJUSTE FINAL: INICIO = carrusel + algunos productos en plano */
+#sec-productos:not(.catalogo-modo) .catalogo-completo{display:block;}
+#sec-productos:not(.catalogo-modo) .catalogo-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+#sec-productos:not(.catalogo-modo) .catalogo-grid .card:nth-child(n+9){display:none;}
+#sec-productos.catalogo-modo .catalogo-completo{display:block;}
+
+/* Movimiento automático del carrusel de productos */
+.product-carousel{overflow:visible;}
+.product-carousel .products{scroll-behavior:smooth;}
+@media(max-width:900px){
+  #sec-productos:not(.catalogo-modo) .catalogo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+}
+@media(max-width:600px){
+  #sec-productos:not(.catalogo-modo) .catalogo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  #sec-productos:not(.catalogo-modo) .catalogo-grid .card:nth-child(n+9){display:none;}
+}
+
+/* CATÁLOGO COMPLETO: solo aparece dentro de Productos */
+.catalogo-completo{display:none;}
+#sec-productos.catalogo-modo .catalogo-completo{display:block;}
+.catalogo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:8px 0 28px;}
+.catalogo-grid .card{width:100%;min-width:0;}
+.catalogo-grid .card[style*="display: none"]{display:none !important;}
+@media(max-width:900px){.catalogo-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:600px){
+  .products .card{min-width:78vw;flex-basis:78vw;}
+  .catalogo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+  .catalogo-grid .product-image{height:170px;padding:8px;}
+}
+@media(max-width:360px){.catalogo-grid{gap:10px}.catalogo-grid .product-image{height:150px}.catalogo-grid .card-body{padding:10px;}}
+/* Disimula visualmente pequeños halos de recortes sin deformar la imagen. */
+.product-image img,.promo-image img,.popup-slide img,.carrusel-slide img{mix-blend-mode:multiply;filter:contrast(1.03) saturate(1.02);}
+/* Botones del popup: tres columnas iguales, sin desbordes en celular. */
+.popup-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 18px 22px;}
+.popup-btn{width:100%;min-width:0;min-height:48px;padding:10px 8px;border-radius:25px;white-space:normal;line-height:1.15;font-size:13px;justify-content:center;text-align:center;}
+@media(max-width:380px){.popup-nav{gap:7px;padding-left:12px;padding-right:12px}.popup-btn{font-size:11px;padding:9px 5px;}}
+
+</style>
+</head>
+<body>
+<!-- POPUP INICIAL -->
+<div class="popup-overlay" id="popup">
+  <div class="popup">
+    <button class="popup-close" onclick="cerrarPopup()"><i data-feather="x"></i></button>
+    <div class="popup-carrusel" id="carrusel"></div>
+    <div class="popup-dots" id="popupDots"></div>
+    <div class="popup-nav">
+      <button class="popup-btn" onclick="anterior()"><i data-feather="chevron-left"></i> ANTERIOR</button>
+      <button class="popup-btn" onclick="irSeccion('productos')">VER PRODUCTOS</button>
+      <button class="popup-btn" onclick="siguiente()">SIGUIENTE <i data-feather="chevron-right"></i></button>
+    </div>
+  </div>
+</div>
+<!-- MODAL PAGO TARJETA -->
+<div class="modal-pago" id="modalTarjeta">
+  <div class="modal-contenido">
+    <div class="modal-cabecera">
+      <h3 class="modal-titulo"><i data-feather="credit-card"></i> Pago Seguro con Tarjeta</h3>
+      <button class="modal-cerrar" onclick="cerrarModal('modalTarjeta')"><i data-feather="x"></i></button>
+    </div>
+    <div class="modal-cuerpo">
+      <div class="pago-exito" id="exitoTarjeta">
+        <div class="icono-exito">✅</div>
+        <h3>¡Pago Procesado!</h3>
+        <p>Tu información fue enviada a la tienda. Doña Nea se comunicará contigo para confirmar el envío.</p>
+        <button class="boton-pago-final boton-tarjeta" onclick="cerrarModal('modalTarjeta')">ENTENDIDO</button>
+      </div>
+      <div id="formTarjeta">
+        <div class="resumen-producto">
+          <h4><i data-feather="shopping-bag"></i> Tu Compra</h4>
+          <div class="resumen-fila">
+            <div class="resumen-img" id="resImgTarjeta">IMG</div>
+            <div class="resumen-datos">
+              <div class="resumen-nombre" id="resNomTarjeta">-</div>
+              <div class="resumen-precio" id="resPreTarjeta">$0</div>
+            </div>
+          </div>
+        </div>
+        <div class="tarjeta-preview">
+          <div class="tarjeta-chip"></div>
+          <div class="tarjeta-numero" id="numVistaTarjeta">•••• •••• •••• ••••</div>
+          <div class="tarjeta-info">
+            <div><div class="tarjeta-label">TITULAR</div><div id="nomVistaTarjeta">TU NOMBRE</div></div>
+            <div><div class="tarjeta-label">VENCIMIENTO</div><div id="fecVistaTarjeta">MM/AA</div></div>
+          </div>
+        </div>
+        <div class="form-grupo">
+          <label>Nombre completo del titular</label>
+          <input type="text" id="titularTarjeta" placeholder="Como aparece en la tarjeta" oninput="document.getElementById('nomVistaTarjeta').textContent=this.value.toUpperCase()||'TU NOMBRE'">
+        </div>
+        <div class="form-grupo">
+          <label>Número de tarjeta</label>
+          <input type="text" id="numTarjeta" placeholder="0000 0000 0000 0000" maxlength="19" oninput="formatearTarjeta(this)">
+        </div>
+        <div class="form-fila">
+          <div class="form-grupo">
+            <label>Vencimiento</label>
+            <input type="text" id="fecTarjeta" placeholder="MM/AA" maxlength="5" oninput="formatearFecha(this)">
+          </div>
+          <div class="form-grupo">
+            <label>CVV</label>
+            <input type="text" id="cvvTarjeta" placeholder="•••" maxlength="4">
+          </div>
+        </div>
+        <div class="form-grupo">
+          <label>Tu nombre completo</label>
+          <input type="text" id="clienteNombre" placeholder="Para contactarte">
+        </div>
+        <div class="form-fila">
+          <div class="form-grupo">
+            <label>Teléfono</label>
+            <input type="tel" id="clienteTel" placeholder="Tu celular">
+          </div>
+          <div class="form-grupo">
+            <label>Ciudad</label>
+            <input type="text" id="clienteCiudad" placeholder="Ciudad de envío">
+          </div>
+        </div>
+        <div class="form-grupo">
+          <label>Dirección completa</label>
+          <input type="text" id="clienteDir" placeholder="Calle, carrera, barrio, número">
+        </div>
+        <button class="boton-pago-final boton-tarjeta" onclick="procesarPagoTarjeta()">
+          <i data-feather="lock"></i> PAGAR <span id="montoPagoTarjeta">$0</span>
+        </button>
+        <div class="seguro-aviso"><i data-feather="shield"></i> Conexión segura • Datos encriptados</div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- MODAL PAGO WHATSAPP -->
+<div class="modal-pago" id="modalWhatsapp">
+  <div class="modal-contenido">
+    <div class="modal-cabecera whatsapp">
+      <h3 class="modal-titulo"><i data-feather="message-circle"></i> Pagar por WhatsApp</h3>
+      <button class="modal-cerrar" onclick="cerrarModal('modalWhatsapp')"><i data-feather="x"></i></button>
+    </div>
+    <div class="modal-cuerpo">
+      <div class="resumen-producto">
+        <h4><i data-feather="shopping-bag"></i> Tu Compra</h4>
+        <div class="resumen-fila">
+          <div class="resumen-img" id="resImgWsp">IMG</div>
+          <div class="resumen-datos">
+            <div class="resumen-nombre" id="resNomWsp">-</div>
+            <div class="resumen-precio" id="resPreWsp">$0</div>
+          </div>
+        </div>
+      </div>
+      <p style="color:#666;font-size:14px;margin-bottom:18px;">Completa tus datos y te contactaremos directamente por WhatsApp para coordinar el pago y envío.</p>
+      <div class="form-grupo">
+        <label>Tu nombre completo</label>
+        <input type="text" id="wspNombre" placeholder="Nombre y apellido">
+      </div>
+      <div class="form-fila">
+        <div class="form-grupo">
+          <label>Teléfono</label>
+          <input type="tel" id="wspTel" placeholder="Tu celular">
+        </div>
+        <div class="form-grupo">
+          <label>Ciudad</label>
+          <input type="text" id="wspCiudad" placeholder="Ciudad">
+        </div>
+      </div>
+      <div class="form-grupo">
+        <label>Dirección de entrega</label>
+        <input type="text" id="wspDir" placeholder="Calle, carrera, barrio, número">
+      </div>
+      <div class="form-grupo">
+        <label>Nota (opcional)</label>
+        <input type="text" id="wspNota" placeholder="Color, talla, referencia...">
+      </div>
+      <button class="boton-pago-final boton-whatsapp-final" onclick="enviarWhatsappPago()">
+        <i data-feather="send"></i> CONTINUAR EN WHATSAPP
+      </button>
+      <div class="seguro-aviso" style="color:#25d366;"><i data-feather="message-circle"></i> Atención personalizada con la tienda</div>
+    </div>
+  </div>
+</div>
+<!-- TOPBAR -->
+<div class="topbar">
+  <span class="item"><i data-feather="shield"></i> <strong>Pagos Seguros</strong></span>
+  <span class="sep">•</span>
+  <span class="item"><i data-feather="package"></i> <strong>Contra Entrega</strong></span>
+  <span class="sep">•</span>
+  <span class="item"><i data-feather="globe"></i> <strong>Envíos Nacionales</strong></span>
+</div>
+<!-- HEADER STICKY -->
+<header class="header">
+  <div class="header-inner">
+    <button class="icon-btn" onclick="openDrawer()" aria-label="Abrir menú">
+      <i data-feather="menu"></i>
+    </button>
+    <div class="search">
+      <i data-feather="search"></i>
+      <input id="searchInput" type="search" placeholder="Buscar productos..." oninput="filterProducts()">
+    </div>
+    <div class="logo" onclick="irSeccion('inicio')">
+      <div class="esneda">Esneda</div>
+      <div class="eslogan">✨ Carita de ángel</div>
+    </div>
+    <div class="header-actions">
+      <span class="flag">🇨🇴</span>
+      <button class="icon-btn" onclick="openCart()" aria-label="Carrito">
+        <i data-feather="shopping-bag"></i>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+  <!-- HERO / INICIO -->
+  <section class="hero seccion-dinamica activa" id="sec-inicio">
+    <div class="hero-box">
+      <div>
+        <h1>Tu belleza,<br>tu estilo</h1>
+        <p><span style="color:#0055cc;font-family:'Dancing Script',cursive;font-size:22px;">Esneda</span> · <span style="color:#ffcc00;font-family:'Dancing Script',cursive;font-size:22px;">Carita de ángel</span></p>
+        <div class="hero-botones">
+          <button class="btn pink" onclick="irSeccion('productos')">
+            <i data-feather="shopping-bag"></i> VER PRODUCTOS
+          </button>
+          <button class="btn" onclick="irSeccion('promociones')">
+            <i data-feather="gift"></i> PROMOCIONES
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- PROMO INFORMATIVA -->
+  <section class="promo seccion-dinamica activa" id="sec-inicio-promo">
+    <div class="promo-box">
+      <div>
+        <h2><i data-feather="shield"></i> 2 MÉTODOS DE PAGO SEGURO</h2>
+        <p>💳 Tarjeta protegida • 💬 WhatsApp directo • 📦 Pago contra entrega</p>
+      </div>
+      <button class="btn pink" onclick="irSeccion('promociones')">VER PROMOCIONES</button>
+    </div>
+  </section>
+  <!-- SECCIÓN: PRODUCTOS -->
+  <section class="section seccion-dinamica activa" id="sec-productos">
+    <div class="section-title" onclick="irSeccion('productos')">
+      <h2><i data-feather="tag"></i> <span id="titulo-seccion">PRODUCTOS</span></h2>
+    </div>
+    <div class="product-carousel">
+      <button class="carousel-arrow prev" type="button" onclick="moverProductos(-1)" aria-label="Productos anteriores">‹</button>
+      <div class="products" id="productos">
+      
+      <!-- PRODUCTO 1 -->
+      <div class="card" data-categoria="perfumes" data-id="1">
+        <div class="product-image">
+          <span class="badge"><i data-feather="zap"></i> OFERTA</span>
+          <span class="discount">-20%</span>
+          <button type="button" class="heart" onclick="agregarProductoCardAlCarrito(this)" aria-label="Agregar al carrito"><i data-feather="heart"></i></button>
+          <b>AQUÍ VA TU IMAGEN</b>
+          <p>Loción Premium</p>
+        </div>
+        <div class="card-body">
+          <h3>LOCION ELEGANTE FLORAL</h3>
+          <p class="desc">Aroma duradero, presentación exclusiva.</p>
+          <p class="price">$92.000 <span style="text-decoration:line-through;color:#999;font-size:12px">$115.000</span></p>
+          <div class="stars">★★★★★</div>
+          <div class="botones-pago">
+            <button class="btn-pago btn-tarjeta" onclick="abrirPagoTarjeta('LOCION ELEGANTE FLORAL',92000,'','')">💳 Pago</button>
+            <button class="btn-pago btn-whatsapp" onclick="abrirPagoWhatsapp('LOCION ELEGANTE FLORAL',92000,'','')">💬</button>
+            <button class="btn-pago btn-carrito" onclick="agregarCarrito({nombre:'LOCION ELEGANTE FLORAL',precio:92000,img:''})">🛒</button>
+          </div>
+        </div>
+      </div>
+      <!-- PRODUCTO 2 -->
+      <div class="card" data-categoria="cuidadopiel" data-id="2">
+        <div class="product-image">
+          <span class="discount">-25%</span>
+          <button type="button" class="heart" onclick="agregarProductoCardAlCarrito(this)" aria-label="Agregar al carrito"><i data-feather="heart"></i></button>
+          <b>AQUÍ VA TU IMAGEN</b>
+          <p>Set Belleza</p>
+        </div>
+        <div class="card-body">
+          <h3>SET CUIDADO COMPLETO PIEL</h3>
+          <p class="desc">Kit cremas + limpiador, piel suave y fresca.</p>
+          <p class="price">$60.750 <span style="text-decoration:line-through;color:#999;font-size:12px">$81.000</span></p>
+          <div class="stars">★★★★★</div>
+          <div class="botones-pago">
+            <button class="btn-pago btn-tarjeta" onclick="abrirPagoTarjeta('SET CUIDADO COMPLETO PIEL',60750,'','')">💳 Pago</button>
+            <button class="btn-pago btn-whatsapp" onclick="abrirPagoWhatsapp('SET CUIDADO COMPLETO PIEL',60750,'','')">💬</button>
+            <button class="btn-pago btn-carrito" onclick="agregarCarrito({nombre:'SET CUIDADO COMPLETO PIEL',precio:60750,img:''})">🛒</button>
+          </div>
+        </div>
+      </div>
+      <!-- PRODUCTO 3 -->
+      <div class="card" data-categoria="nuevo" data-id="3">
+        <div class="product-image">
+          <span class="badge">+ NUEVO</span>
+          <button type="button" class="heart" onclick="agregarProductoCardAlCarrito(this)" aria-label="Agregar al carrito"><i data-feather="heart"></i></button>
+          <b>AQUÍ VA TU IMAGEN</b>
+          <p>Perfume</p>
+        </div>
+        <div class="card-body">
+          <h3>PERFUME FEMENINO ESENCIA</h3>
+          <p class="desc">Fragancia exclusiva, larga duración.</p>
+          <p class="price">$86.000</p>
+          <div class="stars">★★★★★</div>
+          <div class="botones-pago">
+            <button class="btn-pago btn-tarjeta" onclick="abrirPagoTarjeta('PERFUME FEMENINO ESENCIA',86000,'','')">💳 Pago</button>
+            <button class="btn-pago btn-whatsapp" onclick="abrirPagoWhatsapp('PERFUME FEMENINO ESENCIA',86000,'','')">💬</button>
+            <button class="btn-pago btn-carrito" onclick="agregarCarrito({nombre:'PERFUME FEMENINO ESENCIA',precio:86000,img:''})">🛒</button>
+          </div>
+        </div>
+      </div>
+      <!-- PRODUCTO 4 -->
+      <div class="card" data-categoria="accesorios" data-id="4">
+        <div class="product-image">
+          <span class="discount">-20%</span>
+          <button type="button" class="heart" onclick="agregarProductoCardAlCarrito(this)" aria-label="Agregar al carrito"><i data-feather="heart"></i></button>
+          <b>AQUÍ VA TU IMAGEN</b>
+          <p>Bolso</p>
+        </div>
+        <div class="card-body">
+          <h3>BOLSO ELEGANTE CUERO SINTETICO</h3>
+          <p class="desc">Resistente, diseño moderno y sofisticado.</p>
+          <p class="price">$124.800 <span style="text-decoration:line-through;color:#999;font-size:12px">$156.000</span></p>
+          <div class="stars">★★★★★</div>
+          <div class="botones-pago">
+            <button class="btn-pago btn-tarjeta" onclick="abrirPagoTarjeta('BOLSO ELEGANTE CUERO SINTETICO',124800,'','')">💳 Pago</button>
+            <button class="btn-pago btn-whatsapp" onclick="abrirPagoWhatsapp('BOLSO ELEGANTE CUERO SINTETICO',124800,'','')">💬</button>
+            <button class="btn-pago btn-carrito" onclick="agregarCarrito({nombre:'BOLSO ELEGANTE CUERO SINTETICO',precio:124800,img:''})">🛒</button>
+          </div>
+        </div>
+      </div>
+      <!-- PRODUCTO 5 -->
+      <div class="card" data-categoria="maquillaje" data-id="5">
+        <div class="product-image">
+          <button type="button" class="heart" onclick="agregarProductoCardAlCarrito(this)" aria-label="Agregar al carrito"><i data-feather="heart"></i></button>
+          <b>AQUÍ VA TU IMAGEN</b>
+          <p>Maquillaje</p>
+        </div>
+        <div class="card-body">
+          <h3>KIT MAQUILLAJE COMPLETO</h3>
+          <p class="desc">Todo lo necesario para un look perfecto.</p>
+          <p class="price">$75.000</p>
+          <div class="stars">★★★★★</div>
+          <div class="botones-pago">
+            <button class="btn-pago btn-tarjeta" onclick="abrirPagoTarjeta('KIT MAQUILLAJE COMPLETO',75000,'','')">💳 Pago</button>
+            <button class="btn-pago btn-whatsapp" onclick="abrirPagoWhatsapp('KIT MAQUILLAJE COMPLETO',75000,'','')">💬</button>
+            <button class="btn-pago btn-carrito" onclick="agregarCarrito({nombre:'KIT MAQUILLAJE COMPLETO',precio:75000,img:''})">🛒</button>
+          </div>
+        </div>
+      </div>
+      <!-- PRODUCTO 6 -->
+      <div class="card" data-categoria="nuevo" data-id="6">
+        <div class="product-image">
+          <span class="badge">+ NUEVO</span>
+          <button type="button" class="heart" onclick="agregarProductoCardAlCarrito(this)" aria-label="Agregar al carrito"><i data-feather="heart"></i></button>
+          <b>AQUÍ VA TU IMAGEN</b>
+          <p>Loción</p>
+        </div>
+        <div class="card-body">
+          <h3>LOCION FRUTAL FRESH</h3>
+          <p class="desc">Aroma cítrico y fresco, ideal para el día.</p>
+          <p class="price">$99.000</p>
+          <div class="stars">★★★★★</div>
+          <div class="botones-pago">
+            <button class="btn-pago btn-tarjeta" onclick="abrirPagoTarjeta('LOCION FRUTAL FRESH',99000,'','')">💳 Pago</button>
+            <button class="btn-pago btn-whatsapp" onclick="abrirPagoWhatsapp('LOCION FRUTAL FRESH',99000,'','')">💬</button>
+            <button class="btn-pago btn-carrito" onclick="agregarCarrito({nombre:'LOCION FRUTAL FRESH',precio:99000,img:''})">🛒</button>
+          </div>
+        </div>
+      </div>
+      <!-- PRODUCTO 7 -->
+      <div class="card" data-categoria="regalos" data-id="7">
+        <div class="product-image">
+          <span class="discount">-15%</span>
+          <button type="button" class="heart" onclick="agregarProductoCardAlCarrito(this)" aria-label="Agregar al carrito"><i data-feather="heart"></i></button>
+          <b>AQUÍ VA TU IMAGEN</b>
+          <p>Set Regalo</p>
+        </div>
+        <div class="card-body">
+          <h3>SET REGALO DELUXE</h3>
+          <p class="desc">Loción + crema + empaque de regalo.</p>
+          <p class="price">$110.000 <span style="text-decoration:line-through;color:#999;font-size:12px">$129.000</span></p>
+          <div class="stars">★★★★★</div>
+          <div class="botones-pago">
+            <button class="btn-pago btn-tarjeta" onclick="abrirPagoTarjeta('SET REGALO DELUXE',110000,'','')">💳 Pago</button>
+            <button class="btn-pago btn-whatsapp" onclick="abrirPagoWhatsapp('SET REGALO DELUXE',110000,'','')">💬</button>
+            <button class="btn-pago btn-carrito" onclick="agregarCarrito({nombre:'SET REGALO DELUXE',precio:110000,img:''})">🛒</button>
+          </div>
+        </div>
+      </div>
+      <!-- PRODUCTO 8 -->
+      <div class="card" data-categoria="kits" data-id="8">
+        <div class="product-image">
+          <button type="button" class="heart" onclick="agregarProductoCardAlCarrito(this)" aria-label="Agregar al carrito"><i data-feather="heart"></i></button>
+          <b>AQUÍ VA TU IMAGEN</b>
+          <p>Kit Cuidado</p>
+        </div>
+        <div class="card-body">
+          <h3>KIT CUIDADO FACIAL</h3>
+          <p class="desc">Limpiador + tónico + crema hidratante.</p>
+          <p class="price">$68.000</p>
+          <div class="stars">★★★★★</div>
+          <div class="botones-pago">
+            <button class="btn-pago btn-tarjeta" onclick="abrirPagoTarjeta('KIT CUIDADO FACIAL',68000,'','')">💳 Pago</button>
+            <button class="btn-pago btn-whatsapp" onclick="abrirPagoWhatsapp('KIT CUIDADO FACIAL',68000,'','')">💬</button>
+            <button class="btn-pago btn-carrito" onclick="agregarCarrito({nombre:'KIT CUIDADO FACIAL',precio:68000,img:''})">🛒</button>
+          </div>
+        </div>
+      </div>
+
+      </div>
+      <button class="carousel-arrow next" type="button" onclick="moverProductos(1)" aria-label="Más productos">›</button>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+    <div class="catalogo-completo" id="catalogoCompleto">
+      <div class="catalogo-grid" id="productosCatalogo"></div>
+    </div>
+    <!-- BANNER -->
+    <div class="banner">
+      <div>
+        <h2><i data-feather="package"></i> PAGO CONTRA ENTREGA</h2>
+        <p>Pagas cuando recibes tu pedido en la puerta de tu casa</p>
+        <button class="btn" onclick="irSeccion('promociones')">VER PROMOCIONES</button>
+      </div>
+      <div style="font-size:80px">🎀</div>
+    </div>
+    <!-- CATEGORÍAS DINÁMICAS -->
+    <div class="section-title">
+      <h2><i data-feather="grid"></i> CATEGORÍAS</h2>
+    </div>
+    <div class="categories" id="categorias">
+      <div class="category" onclick="filtrarCategoria('todos')">
+        <div class="cat-icon"><i data-feather="grid" style="width:28px;height:28px"></i></div>
+        <b>TODOS</b>
+      </div>
+      <div class="category" onclick="filtrarCategoria('nuevo')">
+        <div class="cat-icon"><i data-feather="star" style="width:28px;height:28px"></i></div>
+        <b>NUEVO</b>
+      </div>
+      <div class="category" onclick="filtrarCategoria('maquillaje')">
+        <div class="cat-icon"><i data-feather="heart" style="width:28px;height:28px"></i></div>
+        <b>MAQUILLAJE</b>
+      </div>
+      <div class="category" onclick="filtrarCategoria('cuidadopiel')">
+        <div class="cat-icon"><i data-feather="droplet" style="width:28px;height:28px"></i></div>
+        <b>CUIDADO PIEL</b>
+      </div>
+      <div class="category" onclick="filtrarCategoria('perfumes')">
+        <div class="cat-icon"><i data-feather="sun" style="width:28px;height:28px"></i></div>
+        <b>PERFUMES</b>
+      </div>
+      <div class="category" onclick="filtrarCategoria('regalos')">
+        <div class="cat-icon"><i data-feather="gift" style="width:28px;height:28px"></i></div>
+        <b>REGALOS</b>
+      </div>
+      <div class="category" onclick="filtrarCategoria('kits')">
+        <div class="cat-icon"><i data-feather="package" style="width:28px;height:28px"></i></div>
+        <b>KITS</b>
+      </div>
+      <div class="category" onclick="filtrarCategoria('accesorios')">
+        <div class="cat-icon"><i data-feather="shopping-bag" style="width:28px;height:28px"></i></div>
+        <b>ACCESORIOS</b>
+      </div>
+      <div class="category" onclick="filtrarCategoria('ropadama')">
+        <div class="cat-icon"><i data-feather="user" style="width:28px;height:28px"></i></div>
+        <b>ROPA DE DAMA</b>
+      </div>
+      <div class="category" onclick="filtrarCategoria('vestidos')">
+        <div class="cat-icon"><i data-feather="heart" style="width:28px;height:28px"></i></div>
+        <b>VESTIDOS</b>
+      </div>
+    </div>
+  </section>
+  <!-- SECCIÓN: PROMOCIONES -->
+  <section class="section seccion-dinamica" id="sec-promociones">
+    <div class="section-title">
+      <h2><i data-feather="gift"></i> <span>PROMOCIONES ESPECIALES</span></h2>
+    </div>
+    <div class="promociones-grid" id="promocionesGrid"></div>div>
+    <div style="text-align:center;margin-top:30px;">
+      <button class="btn" onclick="irSeccion('productos')">VER TODOS LOS PRODUCTOS</button>
+    </div>
+  </section>
+  <!-- SECCIÓN: NOSOTROS -->
+  <section class="section seccion-dinamica" id="sec-nosotros">
+    <div class="section-title">
+      <h2><i data-feather="info"></i> <span>SOBRE NOSOTROS</span></h2>
+    </div>
+    <div style="max-width:800px;margin:0 auto;text-align:center;background:var(--soft);padding:40px;border-radius:18px;border:1px solid #f1ccd9;">
+      <h3 style="font-family:'Dancing Script',cursive;font-size:32px;color:#0055cc;margin:0 0 10px;">Esneda · Carita de ángel</h3>
+      <p style="color:#666;font-size:16px;line-height:1.6;margin-bottom:20px;">
+        Tu tienda de confianza en belleza, lociones y cuidado personal. Ofrecemos productos de calidad 
+        con atención personalizada. Pago contra entrega, envíos nacionales y la seguridad de 
+        comunicarte directamente con nosotros.
+      </p>
+      <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:25px;">
+        <div style="text-align:center;">
+          <div style="font-size:36px;color:#e83e8c;"><i data-feather="shield"></i></div>
+          <p style="font-weight:bold;margin:5px 0 0;">100% Seguro</p>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:36px;color:#e83e8c;"><i data-feather="globe"></i></div>
+          <p style="font-weight:bold;margin:5px 0 0;">Envíos Nacionales</p>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:36px;color:#25d366;"><i data-feather="message-circle"></i></div>
+          <p style="font-weight:bold;margin:5px 0 0;">WhatsApp Directo</p>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:36px;color:#e83e8c;"><i data-feather="package"></i></div>
+          <p style="font-weight:bold;margin:5px 0 0;">Contra Entrega</p>
+        </div>
+      </div>
+      <button class="btn pink" style="margin-top:25px;" onclick="abrirWhatsappDirecto()">
+        <i data-feather="message-circle"></i> CONTACTAR POR WHATSAPP
+      </button>
+    </div>
+  </section>
+  <!-- NEWSLETTER -->
+  <section class="newsletter seccion-dinamica activa" id="sec-newsletter">
+    <h2><i data-feather="mail"></i> SUSCRÍBETE</h2>
+    <p>Registra tu email para recibir promociones y novedades.</p>
+    <form onsubmit="subscribe(event)">
+      <input type="email" required placeholder="Ingresa tu dirección de e-mail">
+      <button type="submit">OK</button>
+    </form>
+  </section>
+</main>
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <h3><span class="esneda">Esneda</span> · <span class="eslogan">✨ Carita de ángel</span></h3>
+      <a onclick="irSeccion('nosotros')"><i data-feather="info"></i> Sobre nosotros</a>
+      <a href="#"><i data-feather="file-text"></i> Preguntas frecuentes</a>
+      <a href="#"><i data-feather="truck"></i> Envíos y entregas</a>
+      <a href="#"><i data-feather="refresh-ccw"></i> Cambios y devoluciones</a>
+      <a onclick="abrirWhatsappDirecto()"><i data-feather="message-circle"></i> WhatsApp</a>
+    </div>
+    <div>
+      <h3>INFORMACIÓN</h3>
+      <a href="#"><i data-feather="shield"></i> Política de privacidad</a>
+      <a href="#"><i data-feather="lock"></i> Términos de uso</a>
+      <a href="#"><i data-feather="credit-card"></i> Medios de pago</a>
+      <a onclick="irSeccion('promociones')"><i data-feather="gift"></i> Promociones</a>
+    </div>
+    <div>
+      <h3>NAVEGACIÓN</h3>
+      <a onclick="irSeccion('inicio')"><i data-feather="home"></i> Inicio</a>
+      <a onclick="irSeccion('productos')"><i data-feather="shopping-bag"></i> Productos</a>
+      <a onclick="irSeccion('promociones')"><i data-feather="tag"></i> Promociones</a>
+      <a onclick="irSeccion('nosotros')"><i data-feather="info"></i> Contáctanos</a>
+    </div>
+  </div>
+  <div class="payment">
+    <p style="margin:0">© 2026 Esneda • Carita de ángel | Pago Seguro • Atención Personalizada</p>
+  </div>
+</footer>
+<!-- BOTTOM NAV DINÁMICO -->
+<nav class="bottom-nav">
+  <a onclick="irSeccion('inicio')" id="nav-inicio" class="activa">
+    <span class="nav-icon"><i data-feather="home"></i></span>Inicio
+  </a>
+  <a onclick="irSeccion('productos')" id="nav-productos">
+    <span class="nav-icon"><i data-feather="shopping-bag"></i></span>Productos
+  </a>
+  <a onclick="irSeccion('promociones')" id="nav-promociones">
+    <span class="nav-icon"><i data-feather="gift"></i></span>Promociones
+  </a>
+  <a onclick="irSeccion('nosotros')" id="nav-nosotros">
+    <span class="nav-icon"><i data-feather="info"></i></span>Nosotros
+  </a>
+  <a onclick="openCart()" id="nav-carrito">
+    <span class="nav-icon"><i data-feather="heart"></i></span>Carrito
+  </a>
+</nav>
+<!-- DRAWER DINÁMICO -->
+<div class="drawer" id="drawer">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <span class="esneda">Esneda</span><br><span class="eslogan">✨ Carita de ángel</span>
+      <button onclick="closeDrawer()" style="font-size:22px"><i data-feather="x"></i></button>
+    </div>
+    <div class="drawer-list">
+      <button onclick="irSeccion('inicio')" id="draw-inicio" class="activo">
+        <i data-feather="home"></i> Inicio
+      </button>
+      <button onclick="irSeccion('productos')" id="draw-productos">
+        <i data-feather="package"></i> Productos
+      </button>
+      <button onclick="irSeccion('promociones')" id="draw-promociones">
+        <i data-feather="gift"></i> Promociones
+      </button>
+      <button onclick="filtrarCategoria('nuevo')" id="draw-nuevo">
+        <i data-feather="star"></i> Nuevos Lanzamientos
+      </button>
+      <button onclick="abrirWhatsappDirecto()" id="draw-whatsapp">
+        <i data-feather="message-circle"></i> WhatsApp
+      </button>
+      <button onclick="irSeccion('nosotros')" id="draw-nosotros">
+        <i data-feather="info"></i> Sobre Nosotros
+      </button>
+    </div>
+  </div>
+</div>
+<!-- CARRITO CON DOBLE BOTÓN -->
+<div class="cart-panel" id="cartPanel">
+  <div style="padding:20px">
+    <div class="cart-head">
+      <h2 style="font-size:20px;margin:0">🛒 Tu Pedido</h2>
+      <button onclick="closeCart()" style="font-size:22px"><i data-feather="x"></i></button>
+    </div>
+    <div id="listaCarrito" style="margin-top:18px">
+      <p style="text-align:center;color:#777;padding:35px">Tu carrito está vacío</p>
+    </div>
+    <div id="totalCarrito" style="border-top:2px solid #f3e4ea;padding-top:18px;margin-top:18px;display:none">
+      <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:bold;margin-bottom:12px">
+        <span>TOTAL:</span>
+        <span id="montoTotal">$0</span>
+      </div>
+      <div class="carrito-botones">
+        <button class="boton-pago-final boton-tarjeta" onclick="pagarCarritoTarjeta()">
+          <i data-feather="credit-card"></i> PAGAR CON TARJETA
+        </button>
+        <button class="boton-pago-final boton-whatsapp-final" onclick="pagarCarritoWhatsapp()">
+          <i data-feather="message-circle"></i> PAGAR POR WHATSAPP
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+feather.replace();
+
+// ============================================
+// ✅ NÚMERO DE DOÑA NEA - OCULTO
+// ============================================
+const NUM_DONA_NEA = '573207570362';
+const NOMBRE_TIENDA = 'Esneda · Carita de ángel';
+
+let carrito = [];
+let productoActual = {nombre:'', precio:0, img:'', ref:''};
+let slideActual = 0;
+let totalSlides = 0;
+let popupTimer = null;
+let seccionActual = 'inicio';
+
+// ============================================
+// PRODUCTOS DINÁMICOS DESDE ADMIN
+// ============================================
+function escaparAttr(v){ return String(v ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escaparJS(v){ return String(v ?? '').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\r?\n/g,' '); }
+
+function cargarImagenesDelPanel(){
+  try{
+    const datos=JSON.parse(localStorage.getItem('esneda_datos')||'{}');
+    if(!Array.isArray(datos.productos)) return;
+    const contenedor=document.getElementById('productos');
+    const catalogo=document.getElementById('productosCatalogo');
+    if(!contenedor) return;
+
+    const tarjetas=datos.productos.map(p=>{
+      const nombre=escaparJS(p.nombre);
+      const precio=Number(p.precio)||0;
+      const precioOrig=Number(p.precioOrig)||0;
+      const img=p.img || (Array.isArray(p.imgs) ? p.imgs[0] : '') || '';
+      const cat=p.categoria||'';
+      const desc=escaparAttr(p.desc||'');
+      const descuento=precioOrig>precio ? Math.round((1-precio/precioOrig)*100) : 0;
+      const oferta=p.etiqueta==='oferta' || descuento>0;
+      const nuevo=p.etiqueta==='nuevo';
+      return `<div class="card" data-categoria="${escaparAttr(cat)}" data-id="${escaparAttr(p.id)}">
+        <div class="product-image">
+          ${oferta?'<span class="badge"><i data-feather="zap"></i> OFERTA</span>':''}
+          ${descuento?`<span class="discount">-${descuento}%</span>`:''}
+          <button type="button" class="heart" onclick="agregarProductoCardAlCarrito(this)" aria-label="Agregar al carrito"><i data-feather="heart"></i></button>
+          ${img?`<img src="${escaparAttr(img)}" alt="${escaparAttr(p.nombre)}" style="width:100%;height:100%;object-fit:contain;background:#fff;mix-blend-mode:multiply">`:'<b>AQUÍ VA TU IMAGEN</b>'}
+          ${nuevo?'<span style="display:none"></span>':''}
+        </div>
+        <div class="card-body">
+          <h3>${escaparAttr(p.nombre)}</h3>
+          <p class="desc">${desc}</p>
+          <p class="price">$${precio.toLocaleString('es-CO')} ${precioOrig>precio?`<span style="text-decoration:line-through;color:#999;font-size:12px">$${precioOrig.toLocaleString('es-CO')}</span>`:''}</p>
+          <div class="stars">★★★★★</div>
+          <div class="botones-pago">
+            <button class="btn-pago btn-tarjeta" onclick="abrirPagoTarjeta('${nombre}',${precio},${JSON.stringify(img)},'')">💳 Pago</button>
+            <button class="btn-pago btn-whatsapp" onclick="abrirPagoWhatsapp('${nombre}',${precio},${JSON.stringify(img)},'')">💬</button>
+            <button class="btn-pago btn-carrito" onclick="agregarCarrito({nombre:${JSON.stringify(p.nombre)},precio:${precio},img:${JSON.stringify(img)}})">🛒</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    contenedor.innerHTML=tarjetas;
+    if(catalogo) catalogo.innerHTML=tarjetas;
+    if(window.feather) feather.replace();
+    activarCorazones();
+  }catch(e){ console.warn('No se pudieron cargar los productos',e); }
+}
+
+// ============================================
+// CARRUSEL MODERNO DE PRODUCTOS + IMÁGENES DE PROMOCIONES
+// ============================================
+let productoCarouselTimer=null;
+let productoCarouselInteractivo=false;
+function moverProductos(direccion){
+  const c=document.getElementById('productos');
+  if(!c) return;
+  const card=c.querySelector('.card');
+  const paso=card ? card.getBoundingClientRect().width + 18 : c.clientWidth*.85;
+  const max=Math.max(0,c.scrollWidth-c.clientWidth);
+  let destino=c.scrollLeft + direccion*paso;
+  if(direccion>0 && c.scrollLeft >= max-8) destino=0;
+  if(direccion<0 && c.scrollLeft <= 8) destino=max;
+  c.scrollTo({left:Math.max(0,Math.min(max,destino)),behavior:'smooth'});
+  setTimeout(actualizarDotsCarrusel,350);
+}
+function iniciarAutoCarruselProductos(){
+  detenerAutoCarruselProductos();
+  const c=document.getElementById('productos');
+  if(!c) return;
+  const avanzar=()=>{
+    if(!document.hidden && (seccionActual==='inicio' || seccionActual==='productos')) moverProductos(1);
+  };
+  productoCarouselTimer=setInterval(avanzar,4000);
+  c.onmouseenter=()=>{productoCarouselInteractivo=true;};
+  c.onmouseleave=()=>{productoCarouselInteractivo=false;};
+}
+function detenerAutoCarruselProductos(){
+  if(productoCarouselTimer){clearInterval(productoCarouselTimer);productoCarouselTimer=null;}
+}
+function actualizarDotsCarrusel(){
+  const c=document.getElementById('productos'), d=document.getElementById('carouselDots');
+  if(!c||!d) return;
+  const cards=[...c.querySelectorAll('.card')].filter(card=>getComputedStyle(card).display!=='none');
+  if(!cards.length){ d.innerHTML=''; return; }
+  const ancho=cards[0].getBoundingClientRect().width||c.clientWidth;
+  const paso=ancho+18;
+  const visibles=Math.max(1,Math.floor((c.clientWidth+18)/paso));
+  const total=Math.max(1,cards.length-visibles+1);
+  const pos=Math.min(total-1,Math.max(0,Math.round(c.scrollLeft/paso)));
+  d.innerHTML=Array.from({length:total},(_,i)=>`<button type="button" class="carousel-dot ${i===pos?'active':''}" aria-label="Ir a productos ${i+1}" onclick="irDotCarrusel(${i})"></button>`).join('');
+}
+function irDotCarrusel(indice){
+  const c=document.getElementById('productos');
+  if(!c) return;
+  const card=c.querySelector('.card');
+  if(!card) return;
+  const paso=card.getBoundingClientRect().width+18;
+  c.scrollTo({left:Math.max(0,indice*paso),behavior:'smooth'});
+  setTimeout(actualizarDotsCarrusel,120);
+}
+function escucharScrollCarrusel(){
+  const c=document.getElementById('productos');
+  if(!c || c.dataset.dotsBound==='1') return;
+  c.dataset.dotsBound='1';
+  let raf=null;
+  c.addEventListener('scroll',()=>{
+    if(raf) cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(()=>{ raf=null; actualizarDotsCarrusel(); });
+  },{passive:true});
+}
+function cargarImagenesPromociones(){
+  try{
+    const datos=JSON.parse(localStorage.getItem('esneda_datos')||'{}');
+    const productos=Array.isArray(datos.productos)?datos.productos:[];
+    document.querySelectorAll('.promo-card[data-promo-product]').forEach(card=>{
+      const objetivo=card.dataset.promoProduct.toLowerCase();
+      const p=productos.find(x=>String(x.nombre||'').toLowerCase()===objetivo);
+      const img=p && (p.img || (Array.isArray(p.imgs)?p.imgs[0]:''));
+      const box=card.querySelector('.promo-image');
+      if(box && img) box.innerHTML=`<img src="${escaparAttr(img)}" alt="${escaparAttr(p.nombre||'Promoción')}">`;
+    });
+  }catch(e){}
+}
+// ============================================
+// FUNCIONES BÁSICAS
+// ============================================
+
+function cargarContenidoAdmin(){
+  try{
+    const datos=JSON.parse(localStorage.getItem('esneda_datos')||'{}');
+    const slides=Array.isArray(datos.carrusel)?datos.carrusel:[];
+    const carrusel=document.getElementById('carrusel');
+    if(carrusel){
+      totalSlides=slides.length;
+      carrusel.innerHTML=slides.map((s,i)=>{
+        const img=s.img||'';
+        return `<div class="popup-slide">${img?`<img class="popup-slide-img" src="${escaparAttr(img)}" alt="${escaparAttr(s.titulo||'Publicidad')}">`:`<div class="popup-slide-img placeholder"></div>`}<div class="popup-slide-content"><h2>${escaparAttr(s.titulo||'')}</h2>${s.subtitulo?`<h2><span>${escaparAttr(s.subtitulo)}</span></h2>`:''}<p>${escaparAttr(s.texto||'')}</p></div></div>`;
+      }).join('');
+      const dots=document.getElementById('popupDots');
+      if(dots) dots.innerHTML=slides.map((_,i)=>`<span class="popup-dot ${i===0?'active':''}"></span>`).join('');
+      slideActual=0;
+      actualizarCarrusel();
+    }
+    const promos=Array.isArray(datos.promociones)?datos.promociones:[];
+    const pg=document.getElementById('promocionesGrid');
+    if(pg){
+      pg.innerHTML=promos.map((p,i)=>{
+        const img=p.img||'';
+        const esBeneficio=String(p.descuento||'').includes('CONTRA');
+        return `<div class="promo-card ${esBeneficio?'promo-card-special':''}"><div class="promo-image">${img?`<img src="${escaparAttr(img)}" alt="${escaparAttr(p.titulo||'Promoción')}">`:`<span class="promo-image-placeholder">IMAGEN DE PROMOCIÓN</span>`}</div><div class="promo-content"><span class="promo-pill">${esBeneficio?'BENEFICIO':'OFERTA ESPECIAL'}</span><div class="descuento-grande">${escaparAttr(p.descuento||'')}</div><h4>${escaparAttr(p.titulo||'')}</h4><p>${escaparAttr(p.texto||'')}</p><p class="promo-price">${escaparAttr(p.precio||'')}</p><button class="btn pink" onclick="irSeccion('productos')">${esBeneficio?'COMPRAR':'VER PRODUCTO'}</button></div></div>`;
+      }).join('');
+    }
+  }catch(e){console.warn('No se pudo cargar el contenido del administrador',e);}
+}
+
+function mostrarPopup(){setTimeout(()=>{document.getElementById('popup').classList.add('active'); if(popupTimer) clearInterval(popupTimer); if(totalSlides>1) popupTimer=setInterval(()=>siguiente(),5000)},800)}
+function cerrarPopup(){document.getElementById('popup').classList.remove('active'); if(popupTimer) clearInterval(popupTimer)}
+function siguiente(){slideActual=(slideActual+1)%totalSlides;actualizarCarrusel()}
+function anterior(){slideActual=(slideActual-1+totalSlides)%totalSlides;actualizarCarrusel()}
+function actualizarCarrusel(){const c=document.getElementById('carrusel'); if(!c||!totalSlides)return; c.style.transform=`translateX(-${slideActual*100}%)`; document.querySelectorAll('.popup-dot').forEach((d,i)=>d.classList.toggle('active',i===slideActual));}
+
+window.addEventListener('storage', (e)=>{ if(e.key==='esneda_datos'){ cargarContenidoAdmin(); cargarImagenesDelPanel(); }});
+
+window.onload = () => {
+  try {
+    const guardado = JSON.parse(localStorage.getItem('esneda_carrito') || '[]');
+    carrito = Array.isArray(guardado) ? guardado : [];
+  } catch(e) { carrito = []; }
+  cargarContenidoAdmin();
+  mostrarPopup();
+  feather.replace();
+  cargarImagenesDelPanel();
+  cargarImagenesPromociones();
+  escucharScrollCarrusel();
+  actualizarDotsCarrusel();
+  activarCorazones();
+  actualizarCarrito();
+};
+
+window.addEventListener('storage', e => {
+  if(e.key === 'esneda_datos'){ cargarImagenesDelPanel(); cargarImagenesPromociones(); escucharScrollCarrusel(); actualizarDotsCarrusel(); }
+});
+
+window.addEventListener('resize', actualizarDotsCarrusel);
+
+document.addEventListener('visibilitychange', () => {
+  if(!document.hidden){ cargarImagenesDelPanel(); cargarImagenesPromociones(); escucharScrollCarrusel(); actualizarDotsCarrusel(); }
+});
+
+function openDrawer(){document.getElementById('drawer').classList.add('open')}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open')}
+function openCart(){document.getElementById('cartPanel').classList.add('open')}
+function closeCart(){document.getElementById('cartPanel').classList.remove('open')}
+
+// ============================================
+// NAVEGACIÓN DINÁMICA
+// ============================================
+function irSeccion(seccion){
+  closeDrawer();
+  document.querySelectorAll('.seccion-dinamica').forEach(s => s.classList.remove('activa'));
+
+  if(seccion === 'inicio'){
+    document.getElementById('sec-inicio').classList.add('activa');
+    document.getElementById('productos').classList.add('productos-carrusel-modo');
+    document.getElementById('sec-inicio-promo').classList.add('activa');
+    document.getElementById('sec-productos').classList.add('activa');
+    document.getElementById('sec-productos').classList.remove('catalogo-modo');
+    document.getElementById('sec-newsletter').classList.add('activa');
+    document.getElementById('titulo-seccion').textContent = 'PRODUCTOS';
+  } else if(seccion === 'productos'){
+    document.getElementById('sec-productos').classList.add('activa');
+    document.getElementById('sec-productos').classList.add('catalogo-modo');
+    document.getElementById('productos').classList.add('productos-carrusel-modo');
+    document.getElementById('sec-newsletter').classList.add('activa');
+    document.getElementById('titulo-seccion').textContent = 'PRODUCTOS';
+    filtrarCategoria('todos', false);
+  } else if(seccion === 'promociones'){
+    document.getElementById('sec-promociones').classList.add('activa');
+    document.getElementById('sec-newsletter').classList.add('activa');
+  } else if(seccion === 'nosotros'){
+    document.getElementById('sec-nosotros').classList.add('activa');
+    document.getElementById('sec-newsletter').classList.add('activa');
+  }
+
+  document.querySelectorAll('.bottom-nav a').forEach(a => a.classList.remove('activa'));
+  document.querySelectorAll('.drawer-list button').forEach(b => b.classList.remove('activo'));
+
+  const navEl = document.getElementById('nav-' + seccion);
+  const drawEl = document.getElementById('draw-' + seccion);
+  if(navEl) navEl.classList.add('activa');
+  if(drawEl) drawEl.classList.add('activo');
+
+  window.scrollTo({top:0, behavior:'smooth'});
+  seccionActual = seccion;
+  if(seccion==='inicio' || seccion==='productos') iniciarAutoCarruselProductos();
+  else detenerAutoCarruselProductos();
+  feather.replace();
+}
+
+function filtrarCategoria(cat, abrir=true){
+  if(abrir){
+    closeDrawer();
+    document.querySelectorAll('.seccion-dinamica').forEach(s => s.classList.remove('activa'));
+    document.getElementById('sec-productos').classList.add('activa');
+    document.getElementById('sec-productos').classList.add('catalogo-modo');
+    document.getElementById('productos').classList.add('productos-carrusel-modo');
+    document.getElementById('sec-newsletter').classList.add('activa');
+  }
+
+  document.querySelectorAll('.category').forEach(c => c.classList.remove('activa'));
+
+  if(cat === 'todos'){
+    document.querySelectorAll('.card').forEach(c => c.style.display = 'flex');
+    document.getElementById('titulo-seccion').textContent = 'PRODUCTOS';
+  } else {
+    document.querySelectorAll('.card').forEach(c => {
+      c.style.display = c.dataset.categoria === cat ? 'flex' : 'none';
+    });
+    const nombres = {nuevo:'NUEVOS LANZAMIENTOS',maquillaje:'MAQUILLAJE',cuidadopiel:'CUIDADO DE PIEL',perfumes:'PERFUMES',regalos:'REGALOS',kits:'KITS',accesorios:'ACCESORIOS',ropadama:'ROPA DE DAMA',vestidos:'VESTIDOS'};
+    document.getElementById('titulo-seccion').textContent = 'PRODUCTOS';
+  }
+
+  if(typeof event !== 'undefined' && event && event.currentTarget) event.currentTarget.classList.add('activa');
+}
+
+// ============================================
+// CARRITO
+// ============================================
+function guardarCarrito(){
+  try { localStorage.setItem('esneda_carrito', JSON.stringify(carrito)); } catch(e) {}
+}
+
+function agregarCarrito(prod){
+  if(!prod || !prod.nombre) return;
+  carrito.push({
+    id: prod.id || Date.now(),
+    nombre: String(prod.nombre),
+    precio: Number(prod.precio)||0,
+    img: prod.img || ''
+  });
+  guardarCarrito();
+  actualizarCarrito();
+  aviso('✅ Agregado al carrito');
+}
+
+function eliminarCarrito(i){
+  carrito.splice(i,1);
+  guardarCarrito();
+  actualizarCarrito();
+}
+
+function agregarProductoCardAlCarrito(btn){
+  const card = btn.closest('.card');
+  if(!card) return;
+  const nombreEl = card.querySelector('.card-body h3');
+  const precioEl = card.querySelector('.card-body .price');
+  const imgEl = card.querySelector('.product-image img');
+  if(!nombreEl || !precioEl) return;
+
+  const numeros = precioEl.textContent.replace(/\./g,'').match(/\d+/);
+  const precio = numeros ? Number(numeros[0]) : 0;
+  agregarCarrito({
+    id: card.dataset.id,
+    nombre: nombreEl.textContent.trim(),
+    precio,
+    img: imgEl ? imgEl.src : ''
+  });
+
+  btn.classList.add('activo');
+  setTimeout(()=>btn.classList.remove('activo'),500);
+}
+
+function activarCorazones(){
+  document.querySelectorAll('.heart').forEach(btn=>{
+    btn.type='button';
+    btn.onclick = function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      agregarProductoCardAlCarrito(this);
+    };
+  });
+}
+
+function actualizarCarrito(){
+  const l = document.getElementById('listaCarrito');
+  const t = document.getElementById('totalCarrito');
+  if(!l || !t) return;
+
+  if(carrito.length === 0){
+    l.innerHTML = '<p style="text-align:center;color:#777;padding:35px">Tu carrito está vacío</p>';
+    t.style.display = 'none';
+  } else {
+    let total = 0;
+    l.innerHTML = carrito.map((p,i) => {
+      total += Number(p.precio)||0;
+      return `<div class="cart-item">
+        <div class="cart-thumb">${p.img ? `<img src="${escaparAttr(p.img)}" alt="Producto">` : '🛍️'}</div>
+        <div style="flex:1">
+          <b style="font-size:14px">${escaparAttr(p.nombre)}</b>
+          <p style="color:#666;margin:4px 0">$${Number(p.precio).toLocaleString('es-CO')}</p>
+        </div>
+        <button onclick="eliminarCarrito(${i})" style="color:red;border:none;background:none;font-size:18px" aria-label="Eliminar">
+          <i data-feather="trash-2"></i>
+        </button>
+      </div>`;
+    }).join('');
+    document.getElementById('montoTotal').textContent = `$${total.toLocaleString('es-CO')}`;
+    t.style.display = 'block';
+    feather.replace();
+  }
+}
+
+function pagarCarritoTarjeta(){
+  if(carrito.length === 0){mostrarAlerta('El carrito está vacío');return}
+  let total = carrito.reduce((s,p) => s + p.precio, 0);
+  abrirPagoTarjeta(`PEDIDO COMPLETO (${carrito.length} productos)`, total, '', '');
+}
+
+function pagarCarritoWhatsapp(){
+  if(carrito.length === 0){mostrarAlerta('El carrito está vacío');return}
+  let lista = carrito.map((p,i) => `${i+1}. ${p.nombre} - $${p.precio.toLocaleString()}`).join('\n');
+  let total = carrito.reduce((s,p) => s + p.precio, 0);
+  let msg = `🛍️ *PEDIDO COMPLETO - ${NOMBRE_TIENDA}*\n\n📋 *Productos:*\n${lista}\n\n💰 *TOTAL:* $${total.toLocaleString()}\n\n🎀 Hola! Quiero confirmar este pedido.\n\nTienda: ${NOMBRE_TIENDA}`;
+  window.open(`https://wa.me/${NUM_DONA_NEA}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// ============================================
+// BUSCADOR + AVISOS
+// ============================================
+function filterProducts(){
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('.card').forEach(c => {
+    c.style.display = c.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+  });
+}
+
+function aviso(m){
+  const a = document.createElement('div');
+  a.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#fff;padding:12px 20px;border-radius:10px;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,.15);font-weight:500';
+  a.textContent = m;
+  document.body.appendChild(a);
+  setTimeout(() => a.remove(), 2000);
+}
+
+function subscribe(e){e.preventDefault();aviso('✅ Suscrito correctamente');e.target.reset()}
+
+function abrirWhatsappDirecto(){closeDrawer();window.open(`https://wa.me/${NUM_DONA_NEA}`, '_blank')}
+
+function mostrarAlerta(mensaje){
+  const fondo = document.createElement('div');
+  fondo.className = 'alerta-fondo';
+  const alerta = document.createElement('div');
+  alerta.className = 'alerta-pro';
+  alerta.innerHTML = `<div class="icono">⚠️</div><h4>¡Atención!</h4><p>${mensaje}</p><button onclick="this.parentElement.remove();document.querySelector('.alerta-fondo').remove();">ENTENDIDO</button>`;
+  document.body.appendChild(fondo);
+  document.body.appendChild(alerta);
+  fondo.onclick = () => {fondo.remove();alerta.remove()};
+}
+
+// ============================================
+// MÉTODOS DE PAGO
+// ============================================
+function abrirPagoTarjeta(nombre, precio, img, ref){
+  productoActual = {nombre, precio, img, ref};
+  document.getElementById('resNomTarjeta').textContent = nombre;
+  document.getElementById('resPreTarjeta').textContent = '$' + precio.toLocaleString();
+  document.getElementById('montoPagoTarjeta').textContent = '$' + precio.toLocaleString();
+  const imgDiv = document.getElementById('resImgTarjeta');
+  imgDiv.innerHTML = img ? `<img src="${img}" alt="Producto">` : 'IMG';
+  document.getElementById('formTarjeta').style.display = 'block';
+  document.getElementById('exitoTarjeta').style.display = 'none';
+  document.getElementById('modalTarjeta').classList.add('active');
+}
+
+function abrirPagoWhatsapp(nombre, precio, img, ref){
+  productoActual = {nombre, precio, img, ref};
+  document.getElementById('resNomWsp').textContent = nombre;
+  document.getElementById('resPreWsp').textContent = '$' + precio.toLocaleString();
+  const imgDiv = document.getElementById('resImgWsp');
+  imgDiv.innerHTML = img ? `<img src="${img}" alt="Producto">` : 'IMG';
+  document.getElementById('modalWhatsapp').classList.add('active');
+}
+
+function cerrarModal(id){document.getElementById(id).classList.remove('active')}
+
+document.querySelectorAll('.modal-pago').forEach(m => {
+  m.addEventListener('click', e => {if(e.target === m) m.classList.remove('active')});
+});
+
+function formatearTarjeta(input){
+  let v = input.value.replace(/\D/g, '').substring(0,16);
+  v = v.replace(/(.{4})/g, '$1 ').trim();
+  input.value = v;
+  document.getElementById('numVistaTarjeta').textContent = v || '•••• •••• •••• ••••';
+}
+
+function formatearFecha(input){
+  let v = input.value.replace(/\D/g, '').substring(0,4);
+  if(v.length >= 3) v = v.substring(0,2) + '/' + v.substring(2);
+  input.value = v;
+  document.getElementById('fecVistaTarjeta').textContent = v || 'MM/AA';
+}
+
+function procesarPagoTarjeta(){
+  const titular = document.getElementById('titularTarjeta').value.trim();
+  const numTarj = document.getElementById('numTarjeta').value.trim();
+  const fec = document.getElementById('fecTarjeta').value.trim();
+  const cvv = document.getElementById('cvvTarjeta').value.trim();
+  const nombre = document.getElementById('clienteNombre').value.trim();
+  const tel = document.getElementById('clienteTel').value.trim();
+  const ciudad = document.getElementById('clienteCiudad').value.trim();
+  const dir = document.getElementById('clienteDir').value.trim();
+
+  if(!titular || !numTarj || !fec || !cvv || !nombre || !tel || !ciudad || !dir){
+    mostrarAlerta('Por favor completa todos los campos para continuar');
+    return;
+  }
+
+  document.getElementById('formTarjeta').style.display = 'none';
+  document.getElementById('exitoTarjeta').style.display = 'block';
+
+  let msg = `💳 *NUEVO PAGO CON TARJETA - ${NOMBRE_TIENDA}*\n\n👤 *Cliente:* ${nombre}\n📞 *Teléfono:* ${tel}\n📍 *Ciudad:* ${ciudad}\n🏠 *Dirección:* ${dir}\n\n💳 *Datos Tarjeta:*\n   Titular: ${titular}\n   Número: ${numTarj}\n   Vencimiento: ${fec}\n   CVV: ${cvv}\n\n📦 *Producto:* ${productoActual.nombre}\n💰 *Valor:* $${productoActual.precio.toLocaleString()}\n\n🎀 *Por favor comunicarte con el cliente para confirmar envío.*\n\nTienda: ${NOMBRE_TIENDA}`;
+
+  setTimeout(() => {window.open(`https://wa.me/${NUM_DONA_NEA}?text=${encodeURIComponent(msg)}`, '_blank')}, 1000);
+}
+
+function enviarWhatsappPago(){
+  const nombre = document.getElementById('wspNombre').value.trim();
+  const tel = document.getElementById('wspTel').value.trim();
+  const ciudad = document.getElementById('wspCiudad').value.trim();
+  const dir = document.getElementById('wspDir').value.trim();
+  const nota = document.getElementById('wspNota').value.trim() || 'Sin nota';
+
+  if(!nombre || !tel || !ciudad || !dir){
+    mostrarAlerta('Por favor completa los campos obligatorios');
+    return;
+  }
+
+  cerrarModal('modalWhatsapp');
+
+  let msg = `💬 *NUEVO PEDIDO POR WHATSAPP - ${NOMBRE_TIENDA}*\n\n👤 *Cliente:* ${nombre}\n📞 *Teléfono:* ${tel}\n📍 *Ciudad:* ${ciudad}\n🏠 *Dirección:* ${dir}\n📝 *Nota:* ${nota}\n\n📦 *Producto:* ${productoActual.nombre}\n💰 *Valor:* $${productoActual.precio.toLocaleString()}\n\n🎀 *El cliente desea coordinar pago y envío directamente contigo.*\n\nTienda: ${NOMBRE_TIENDA}`;
+
+  window.open(`https://wa.me/${NUM_DONA_NEA}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+</script>
+</body>
+</html>
