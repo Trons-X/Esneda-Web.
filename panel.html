@@ -1,10 +1,9 @@
-// ✅ SOLUCIÓN FINAL: IMÁGENES PÚBLICAS (SOLO PANEL)
+// SOLUCIÓN IMÁGENES PÚBLICAS
 const USUARIO = "trons-x";
 const REPO = "Esneda-Web";
 const CARPETA = "subidas";
 const DOMINIO = `https://${USUARIO}.github.io/${REPO}/`;
 
-// Convierte rutas locales/blob a enlace público
 function urlPublica(ruta) {
   if (!ruta) return "";
   if (ruta.startsWith("http")) return ruta;
@@ -12,7 +11,6 @@ function urlPublica(ruta) {
   return DOMINIO + CARPETA + "/" + nombre;
 }
 
-// Intercepta y corrige al guardar en localStorage SIN ROMPER NADA
 const _setItem = localStorage.setItem;
 localStorage.setItem = function(clave, val) {
   if (clave === "adminProductos") {
@@ -24,7 +22,6 @@ localStorage.setItem = function(clave, val) {
   }
   return _setItem.call(this, clave, val);
 };
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
