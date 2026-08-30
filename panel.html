@@ -1,27 +1,3 @@
-// SOLUCIÓN IMÁGENES PÚBLICAS
-const USUARIO = "trons-x";
-const REPO = "Esneda-Web";
-const CARPETA = "subidas";
-const DOMINIO = `https://${USUARIO}.github.io/${REPO}/`;
-
-function urlPublica(ruta) {
-  if (!ruta) return "";
-  if (ruta.startsWith("http")) return ruta;
-  const nombre = ruta.split("/").pop().split("?")[0];
-  return DOMINIO + CARPETA + "/" + nombre;
-}
-
-const _setItem = localStorage.setItem;
-localStorage.setItem = function(clave, val) {
-  if (clave === "adminProductos") {
-    try {
-      const arr = JSON.parse(val);
-      arr.forEach(p => { if (p.imagen) p.imagen = urlPublica(p.imagen); });
-      val = JSON.stringify(arr);
-    } catch (e) {}
-  }
-  return _setItem.call(this, clave, val);
-};
 <!DOCTYPE html>
 <html lang="es">
 <head>
